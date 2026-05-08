@@ -1,44 +1,45 @@
 import {useState} from "react";
 import {Link} from "react-router-dom";
-import {api} from "./api";
-function Sugnup(){
-    const[name,setName]=useState("");
+import api from "./api";
+function Signup(){
+    const[username,setUserName]=useState("");
     const[email,setEmail]=useState("");
     const[password,setPassword]=useState("");
     const handleSignup=async(e)=>{
         e.preventDefault();
         try{
-            const res=await api.post('/signup',{
-                name,email,password,
+            await api.post('/signup',{
+                username,email,password,
             });
-            alert("User registered");
-            setName(""); setEmail(""); setPassword("");
+            alert("User registed");
+            setUserName(""); setEmail(""); setPassword("");
         }
         catch(err){
             alert("signup failed");
         }
+         }
         return(
             <div>
             <div><h1>signup</h1>
             <form onSubmit={handleSignup}>
             <input type='text'
-            placeholder="name"
-            value={name} onChange={(e)=>setName(e.target.value)}/>
+            placeholder="username"
+            value={username} onChange={(e)=>setUserName(e.target.value)}/>
 
                 <input type='text'
             placeholder="Email"
-            value={Email} onChange={(e)=>setEmail(e.target.value)}/>
+            value={email} onChange={(e)=>setEmail(e.target.value)}/>
              
                  <input type='password'
             placeholder="password"
-            value={password} onChange={(e)=>setName(e.target.value)}/>
-      
+            value={password} onChange={(e)=>setPassword(e.target.value)}/>
+      <button>Signup</button>
             </form>
-            <butto>Signup</butto>
                  <p>already Have account</p>
                    <Link to="/">Login</Link>
              </div>
             </div>
         )
-    }
+   
 }
+export default Signup;

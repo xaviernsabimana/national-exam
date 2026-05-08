@@ -24,16 +24,10 @@ db.connect((err)=>{
         console.log('connected to database');
     }
 });
-
-//create server connection
-app.get('/',(req,res)=>{
-    res.send('hello wold');
-
-});
 //signup route
 app.post('/signup',async(req,res)=>{
     const {username,email,password}=req.body;
-    const hashedPassword=await bcrypt.hashSync(password,10);
+    const hashedPassword=await bcrypt.hash(password,10);
     db.query('INSERT INTO users (username,email,password) VALUES (?,?,?)',[username,email,hashedPassword] ,(err,result)=>{
         if(err) return res.send(err);
         res.send('User Registered');
