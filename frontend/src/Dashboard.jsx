@@ -17,7 +17,7 @@ return(
             
         </div>
         <div>
-            <button onclick={logout} className='bg-red-500 to-blue-600 flex justify-center items-center                                                                                                                                                                                                                                                                                                                                                 '>logout</button>
+            <button onClick={logout} className='bg-red-500 to-blue-600 flex justify-center items-center                                                                                                                                                                                                                                                                                                                                                 '>logout</button>
         </div>
     </div>
 );

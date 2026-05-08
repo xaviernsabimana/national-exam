@@ -1,3 +1,4 @@
+// ======================= Login.jsx =======================
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import api from "./api";
@@ -22,12 +23,15 @@ function Login() {
     setMessage("");
 
     try {
-      const res = await api.post("/login", { email, password });
+      const res = await api.post("/login", {
+        email,
+        password,
+      });
 
       const { token, message } = res.data;
 
       if (!token) {
-        setMessage(message || "Invalid server response");
+        setMessage("Token not received");
         return;
       }
 
@@ -38,7 +42,9 @@ function Login() {
       navigate("/dashboard");
 
     } catch (err) {
-      setMessage(err.response?.data?.message || "Login failed");
+      setMessage(
+        err.response?.data?.message || "Login failed"
+      );
     } finally {
       setLoading(false);
     }
@@ -53,14 +59,18 @@ function Login() {
           type="email"
           placeholder="Email"
           value={email}
-          onChange={(e) => setEmail(e.target.value.trim())}
+          onChange={(e) =>
+            setEmail(e.target.value)
+          }
         />
 
         <input
           type="password"
           placeholder="Password"
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
+          onChange={(e) =>
+            setPassword(e.target.value)
+          }
         />
 
         <button type="submit" disabled={loading}>
